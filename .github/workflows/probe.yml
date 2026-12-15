@@ -1,6 +1,13 @@
 name: schedule probe
+run-name: ${{ github.event_name == 'workflow_dispatch' && inputs.timer == 'external' && 'schedule probe · external timer' || '' }}
 on:
   workflow_dispatch:
+    inputs:
+      timer:
+        description: Set to "external" only by the independent timer
+        required: false
+        default: ''
+        type: string
   schedule:
     - cron: '7-59/10 * * * *'
 permissions: {}
@@ -12,3 +19,4 @@ jobs:
       - run: |
           echo "event=$GITHUB_EVENT_NAME at $(date -u +%FT%TZ)"
           echo "private=${{ toJSON(github.event.repository.private) }}"
+          echo "timer=${{ toJSON(inputs.timer) }}"
