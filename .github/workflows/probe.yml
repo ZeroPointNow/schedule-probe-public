@@ -1,0 +1,14 @@
+name: schedule probe
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7-59/10 * * * *'
+permissions: {}
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - run: |
+          echo "event=$GITHUB_EVENT_NAME at $(date -u +%FT%TZ)"
+          echo "private=${{ toJSON(github.event.repository.private) }}"
